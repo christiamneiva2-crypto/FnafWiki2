@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício - Login</title>
+    <style>
+        /* --- CONFIGURAÇÕES GLOBAIS --- */
+        body {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Usamos flexbox no body para garantir que o login fique perfeitamente centralizado na tela */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; 
+        }
+
+        /* --- FUNDO --- */
+        #planodefundo {
+            width: 100%;
+            height: 100%;
+            background-image: url('img/wall.png'); 
+            background-size: cover;
+            background-position: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* --- CONTEÚDO PRINCIPAL --- */
+        main {
+            background-color: rgba(0, 0, 0, 0.9); /* Um preto levemente transparente fica mais moderno com wallpaper */
+            color: aliceblue;
+            font-size: 20px;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            
+            /* Correção da Responsividade: */
+            width: 90%;          /* No celular, ocupa 90% da largura da tela */
+            max-width: 400px;    /* No computador, não passa de 400px */
+            box-sizing: border-box;
+        }
+
+        /* --- FORMULÁRIO --- */
+        .caixa {
+            background-color: transparent;
+        }
+
+        input {
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            width: 100%; /* Ocupa 100% do espaço interno do main */
+            box-sizing: border-box; /* Garante que o padding não quebre a largura */
+            font-size: 16px;
+            background-color: transparent;
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: #3b82f6;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%; /* Botão largo é mais fácil de clicar no celular */
+            margin-top: 10px;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+
+             background-color: transparent;
+        }
+
+        button:active {
+            transform: scale(0.98); /* Efeito de clique */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="planodefundo"></div>
+
+    <main class="caixa">
+        <h2>Login</h2>
+        <form method="POST" action="./php/erp_aut.php" >
+            <label for="nome">Nome de Usuário</label>
+            <input type="text" id="nome" name="v1" placeholder="Digite seu Nome" required>
+            <br><br>
+            
+            <label for="pass">Senha</label>
+            <input type="password" id="pass" name="v2" placeholder="Digite sua Senha" required>
+            <br><br>
+            
+            <button type="submit">Logar</button>
+        </form>
+    </main>
+
+</body>
+</html>
